@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My 2026 Wrapped — AI roasts your year</title>
+<meta name="description" content="Five questions. AI roasts your year and makes your 2026 Wrapped card. Free.">
+<meta property="og:title" content="My 2026 Wrapped — AI roasts your year">
+<meta property="og:description" content="Five questions. One brutally honest recap card. Make yours free.">
+<meta property="og:image" content="/og.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ff4b2b">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23ff4b2b'/><circle cx='46' cy='18' r='12' fill='%232b59ff'/><rect x='8' y='30' width='48' height='14' fill='%23ffd23f'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE loud, funny year-end recap · IDEA the story card people screenshot in December
+   PICTURE the live 9:16 card · COLOUR tomato, sun yellow, ink, electric blue · TYPE Archivo Black + Archivo
+   LAYOUT form left, card right; stacks card-first under 760px */
+:root{color-scheme:light dark;--bg:light-dark(#ff4b2b,#1a0805);--ink:light-dark(#140a08,#fff3e8);--sun:#ffd23f;--blue:#2b59ff;--panel:light-dark(#fff3e8,#2a120d);--line:light-dark(#140a08,#ffd23f)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Archivo Black",Impact,sans-serif;font-weight:400;line-height:1.05;text-wrap:balance;margin:0}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+button,input{font:inherit}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.wrap{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-areas:'head stage' 'form stage' 'form up';column-gap:clamp(24px,4vw,56px);row-gap:20px;align-items:start}
+.head{grid-area:head}#f{grid-area:form}.stage{grid-area:stage}.up{grid-area:up;justify-self:center}
+h1{font-size:clamp(40px,6vw,64px)}
+h1 span{display:inline-block;background:var(--sun);color:#140a08;padding:0 .18em;transform:rotate(-2deg)}
+.lede{font-size:17px;max-width:34em;margin:14px 0 22px;font-weight:600}
+form{background:var(--panel);border:3px solid var(--line);border-radius:22px;padding:clamp(18px,3vw,28px);box-shadow:8px 8px 0 var(--line);display:grid;gap:14px}
+label,.lbl{font-weight:800;font-size:15px;display:grid;gap:6px}
+input{font-size:16px;padding:12px 14px;min-height:48px;border:2px solid var(--line);border-radius:12px;background:light-dark(#fff,#1a0805);color:var(--ink);width:100%}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.lv{display:flex;gap:8px;flex-wrap:wrap}
+.lv button{flex:1 1 90px}
+button{font-weight:800;min-height:48px;padding:10px 16px;border-radius:12px;border:2px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.lv button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.lv .pro{border-style:dashed}
+.go{background:var(--blue);color:#fff;border-color:var(--blue);font-family:"Archivo Black",sans-serif;font-weight:400;font-size:20px;min-height:58px}
+button:disabled{opacity:.6;cursor:wait}
+.note{font-size:13px;margin:0}
+.stage{display:grid;gap:14px;justify-items:center}
+.cards{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;width:min(100%,400px);padding:10px 10px 24px}
+.cards canvas{flex:0 0 100%;scroll-snap-align:center;width:100%;aspect-ratio:9/16;border-radius:24px;box-shadow:0 30px 60px -20px rgba(0,0,0,.55)}
+.cards canvas[hidden]{display:none}
+.pop{animation:pop .7s cubic-bezier(.2,.9,.3,1.4)}
+@keyframes pop{0%{transform:scale(.88)}60%{transform:scale(1.03)}100%{transform:none}}
+.acts{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;width:min(100%,380px)}
+.acts button{flex:1 1 140px;background:var(--panel)}
+.msg{min-height:1.4em;font-weight:800;text-align:center;margin:0}
+.tag{font-size:13px;font-weight:600;text-align:center;margin:0}
+.up{background:#140a08;color:#fff3e8;border-radius:22px;padding:22px;width:min(100%,380px);display:grid;gap:10px}
+.up h2{font-size:26px;color:var(--sun)}
+.up ul{margin:0;padding-left:1.1em}
+.up .buy{background:var(--sun);color:#140a08;border-color:var(--sun);font-size:18px}
+.up small{opacity:.75}
+footer{text-align:center;font-size:13px;padding:0 16px 32px;font-weight:600}
+@media(max-width:760px){.wrap{grid-template-columns:minmax(0,1fr);grid-template-areas:'head' 'stage' 'form' 'up'}.cards{width:min(100%,340px)}.up{justify-self:stretch;width:auto}}
+@media(max-width:420px){.row{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<main class="band">
+ <div class="wrap">
+  <div class="head">
+   <h1>Your <span>2026 Wrapped</span> by AI</h1>
+   <p class="lede">Five questions. One brutally honest recap card. Post it before the year ends.</p>
+  </div>
+   <form id="f" novalidate>
+    <div class="row">
+     <label>Your first name<input id="nm" maxlength="24" placeholder="Ahsan" autocomplete="given-name" required></label>
+     <label>2026 in one word<input id="word" maxlength="24" placeholder="Chaotic" required></label>
+    </div>
+    <label>Biggest win this year<input id="win" maxlength="120" placeholder="Graduated and moved cities" required></label>
+    <label>Biggest L (be honest)<input id="loss" maxlength="120" placeholder="Applied to 200 jobs, heard back from 6" required></label>
+    <label>What you were weirdly obsessed with<input id="obs" maxlength="120" placeholder="Checking stock charts at 3am" required></label>
+    <div class="lbl">Roast level
+     <div class="lv" id="lv" role="group" aria-label="Roast level">
+      <button type="button" data-v="gentle" aria-pressed="false">Gentle</button>
+      <button type="button" data-v="spicy" aria-pressed="true">Spicy</button>
+      <button type="button" data-v="savage" aria-pressed="false">Savage</button>
+      <button type="button" data-v="unhinged" aria-pressed="false" class="pro" id="unh">Unhinged · Premium</button>
+     </div>
+    </div>
+    <button class="go" id="go" type="submit">Wrap my year</button>
+    <p class="note">Your answers are sent to AI only to write your card. Nothing is stored on our servers.</p>
+   </form>
+  <section class="stage" aria-live="polite">
+   <div class="cards" id="cards">
+    <canvas id="c" width="1080" height="1920" role="img" aria-label="Your 2026 Wrapped card"></canvas>
+    <canvas id="c2" width="1080" height="1920" role="img" aria-label="Your 2027 forecast card" hidden></canvas>
+   </div>
+   <p class="tag" id="tag">Sample card. Yours appears here.</p>
+   <div class="acts">
+    <button id="dl" type="button">Save / share card</button>
+    <button id="cp" type="button">Copy caption</button>
+   </div>
+   <p class="msg" id="msg"></p>
+  </section>
+  <aside class="up" id="up">
+    <h2>Go Premium · $2.99</h2>
+    <ul>
+     <li>Unhinged roast level</li>
+     <li>Bonus card: your 2027 month-by-month forecast</li>
+     <li>Unlimited re-rolls until it's perfect</li>
+    </ul>
+    <button class="buy" id="buy" type="button">Unlock Premium</button>
+    <small>One-time payment via Stripe. Unlocks on this device.</small>
+  </aside>
+ </div>
+</main>
+<footer>Made for fun. AI can be wrong and occasionally rude — that's the point.</footer>
+<script>
+{
+const $=id=>document.getElementById(id);
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const BK='"Archivo Black",Impact,sans-serif',AR='Archivo,system-ui,sans-serif',W=1080,H=1920,P=80;
+const FIELDS=['nm','word','win','loss','obs'];
+let level='spicy',card=null,token=store.get('w26_token');
+const SAMPLE={name:'Ahsan',word:'Chaotic',title:'The Main Character Who Refreshed LinkedIn',awards:['Most Tabs Open, Lifetime Achievement','Best Comeback After a Rejection Email','3am Chart Analyst of the Year'],stat:{value:'200+',label:'applications sent with the same hopeful energy'},roast:'You treated your inbox like a slot machine and the stock market like a personality. Somehow it worked.',prophecy:'2027: the email that starts with "Congratulations" finally lands.',caption:''};
+const say=t=>{$('msg').textContent=t};
+
+/* ---------- drawing ---------- */
+function ctx(cv){return cv.getContext('2d')}
+function wrapText(x,t,maxW,font){x.font=font;const out=[];let l='';for(const s of String(t).split(/\s+/)){const tr=l?l+' '+s:s;if(x.measureText(tr).width>maxW&&l){out.push(l);l=s}else l=tr}if(l)out.push(l);return out}
+function lines(x,t,X,Y,maxW,font,lh,color,max=99){const ls=wrapText(x,t,maxW,font).slice(0,max);x.fillStyle=color;x.font=font;ls.forEach((l,i)=>x.fillText(l,X,Y+i*lh));return Y+ls.length*lh}
+function fit(x,t,maxW,maxLines,big,small,fam){for(let s=big;s>=small;s-=4){const f=`${s}px ${fam}`;if(wrapText(x,t,maxW,f).length<=maxLines)return[f,s]}return[`${small}px ${fam}`,small]}
+function footer(x,col){x.fillStyle=col;x.font=`600 24px ${AR}`;x.textAlign='center';x.fillText('Make yours at '+location.host,W/2,H-30);x.textAlign='left'}
+
+function drawMain(x,d){
+ x.clearRect(0,0,W,H);x.fillStyle='#ff4b2b';x.fillRect(0,0,W,H);
+ x.save();x.translate(W/2,470);x.rotate(-.06);x.fillStyle='#ffd23f';x.fillRect(-W,-250,W*2,500);x.restore();
+ x.fillStyle='#2b59ff';x.beginPath();x.arc(W-90,140,190,0,7);x.fill();
+ x.fillStyle='#fff';x.font=`64px ${BK}`;x.textAlign='right';x.fillText('2026',W-60,165);x.textAlign='left';
+ x.fillStyle='#140a08';x.font=`800 36px ${AR}`;x.fillText(`${d.name.toUpperCase()}'S WRAPPED`,P,150);
+ x.font=`600 34px ${AR}`;x.fillText(`The year in one word: ${d.word}`,P,205);
+ const[tf,ts]=fit(x,d.title,W-P*2-110,3,104,60,BK);
+ let y=lines(x,d.title,P,290+ts*.8,W-P*2-110,tf,ts*1.02,'#140a08',3);
+ y=Math.max(y+70,800);
+ x.fillStyle='#fff3e8';x.font=`800 30px ${AR}`;x.fillText('AWARDS',P,y);y+=10;
+ d.awards.forEach((a,i)=>{const[af]=fit(x,a,W-P*2-80,1,42,28,AR);y+=78;x.fillStyle='#ffd23f';x.font=`60px ${BK}`;x.fillText(String(i+1),P,y+4);lines(x,a,P+80,y-4,W-P*2-80,'800 '+af,48,'#fff',1)});
+ y+=50;x.fillStyle='#140a08';x.fillRect(P-20,y,W-(P-20)*2,4);y+=130;
+ x.fillStyle='#fff';x.font=`120px ${BK}`;x.fillText(d.stat.value,P,y);
+ lines(x,d.stat.label,P,y+56,W-P*2,`600 34px ${AR}`,42,'#fff3e8',2);y+=150;
+ x.fillStyle='#140a08';x.beginPath();x.roundRect(P-20,y,W-(P-20)*2,300,36);x.fill();
+ x.fillStyle='#ffd23f';x.font=`800 28px ${AR}`;x.fillText('THE ROAST',P+20,y+58);
+ lines(x,d.roast,P+20,y+112,W-P*2-40,`600 38px ${AR}`,48,'#fff',4);y+=360;
+ x.fillStyle='#140a08';x.font=`800 28px ${AR}`;x.fillText('2027 PROPHECY',P,y);
+ lines(x,d.prophecy,P,y+54,W-P*2,`800 40px ${AR}`,48,'#140a08',2);
+ footer(x,'rgba(20,10,8,.7)');
+}
+function drawForecast(x,d){
+ x.clearRect(0,0,W,H);x.fillStyle='#2b59ff';x.fillRect(0,0,W,H);
+ x.fillStyle='#ffd23f';x.beginPath();x.arc(W-60,H-260,300,0,7);x.fill();
+ x.fillStyle='#fff';x.font=`800 36px ${AR}`;x.fillText(`${d.name.toUpperCase()}'S 2027 FORECAST`,P,150);
+ lines(x,'What the AI sees coming',P,250,W-P*2,`84px ${BK}`,88,'#fff',2);
+ let y=470;
+ d.forecast.slice(0,6).forEach(f=>{
+  x.fillStyle='#ffd23f';x.font=`48px ${BK}`;x.fillText(f.when.slice(0,4).toUpperCase(),P,y+44);
+  y=lines(x,f.what,P+190,y+30,W-P*2-190,`600 38px ${AR}`,46,'#fff',3)+44;
+ });
+ footer(x,'rgba(20,10,8,.75)');
+}
+function pop(el){el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop')}
+function render(d){
+ drawMain(ctx($('c')),d);pop($('c'));
+ const has=Array.isArray(d.forecast)&&d.forecast.length;
+ $('c2').hidden=!has;if(has)drawForecast(ctx($('c2')),d);
+}
+render(SAMPLE);
+document.fonts.load(`64px ${BK}`).then(()=>document.fonts.load(`800 40px ${AR}`)).finally(()=>render(card||SAMPLE));
+
+/* ---------- premium state ---------- */
+function setPremium(on){
+ $('up').hidden=on;
+ $('unh').textContent=on?'Unhinged':'Unhinged · Premium';
+}
+setPremium(!!token);
+
+$('lv').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.v==='unhinged'&&!token){say('Unhinged is a Premium level.');$('up').scrollIntoView({behavior:'smooth',block:'center'});return}
+ level=b.dataset.v;for(const o of $('lv').children)o.setAttribute('aria-pressed',String(o===b));
+});
+
+/* ---------- generate ---------- */
+const answers=()=>Object.fromEntries(FIELDS.map(k=>[k,$(k).value.trim()]));
+function fill(a){if(a)FIELDS.forEach(k=>{if(a[k])$(k).value=a[k]})}
+fill(store.get('w26_answers'));
+
+async function generate(){
+ const a=answers();
+ const miss=FIELDS.find(k=>!a[k]);
+ if(miss){$(miss).focus();say('Fill in every question first.');return}
+ store.set('w26_answers',a);
+ $('go').disabled=true;$('go').textContent='Wrapping your year…';say('');
+ try{
+  const r=await fetch('/api/wrap',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({name:a.nm,word:a.word,win:a.win,loss:a.loss,obs:a.obs,level,token})});
+  if(r.status===429)throw new Error('Too many wraps right now. Try again in a few minutes.');
+  if(r.status===402){token=null;store.set('w26_token',null);setPremium(false);throw new Error('Premium not active on this device.')}
+  if(!r.ok)throw new Error('AI is busy. Try again.');
+  const d=await r.json();
+  card={name:a.nm,word:a.word,
+   title:String(d.title||'The Year of '+a.word),
+   awards:(Array.isArray(d.awards)?d.awards:[]).map(String).concat(['Survived 2026','Main Character Energy','Still Here']).slice(0,3),
+   stat:{value:String(d.stat?.value??'365').slice(0,8),label:String(d.stat?.label||'days of pure plot')},
+   roast:String(d.roast||''),prophecy:String(d.prophecy||'2027: the sequel.'),caption:String(d.caption||''),
+   forecast:Array.isArray(d.forecast)?d.forecast.map(f=>({when:String(f.when||''),what:String(f.what||'')})):null};
+  render(card);
+  $('tag').textContent=card.forecast?`${a.nm}'s cards. Swipe for your 2027 forecast.`:`${a.nm}'s card. Save it and post it.`;
+  say('Done. Your card is ready.');
+ }catch(err){say(err.message||'Something went wrong. Try again.')}
+ $('go').disabled=false;$('go').textContent='Wrap it again';
+}
+$('f').addEventListener('submit',e=>{e.preventDefault();generate()});
+
+/* ---------- checkout ---------- */
+$('buy').addEventListener('click',async()=>{
+ store.set('w26_answers',answers());
+ $('buy').disabled=true;say('Opening secure checkout…');
+ try{
+  const r=await fetch('/api/checkout',{method:'POST'});
+  const {url}=await r.json();
+  if(!r.ok||!url||!url.startsWith('https://'))throw 0;
+  location.href=url;
+ }catch(e){say('Checkout is unavailable right now.');$('buy').disabled=false}
+});
+
+(async()=>{
+ const q=new URLSearchParams(location.search),sid=q.get('session_id');
+ if(!sid)return;
+ history.replaceState(null,'',location.pathname);
+ say('Confirming your payment…');
+ try{
+  const r=await fetch('/api/verify',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({session_id:sid})});
+  const d=await r.json();
+  if(!r.ok||!d.token)throw 0;
+  token=d.token;store.set('w26_token',token);setPremium(true);
+  level='unhinged';for(const o of $('lv').children)o.setAttribute('aria-pressed',String(o.dataset.v==='unhinged'));
+  say('Premium unlocked. Wrapping your year, unhinged…');
+  if(FIELDS.every(k=>$(k).value.trim()))generate();
+ }catch(e){say('We could not confirm that payment. If you were charged, email us.')}
+})();
+
+/* ---------- share ---------- */
+function visibleCanvas(){const c2=$('c2');if(c2.hidden)return $('c');const box=$('cards');return box.scrollLeft>box.clientWidth/2?c2:$('c')}
+$('dl').addEventListener('click',()=>{
+ const cv=visibleCanvas(),n=((card||SAMPLE).name.replace(/[^\w-]/g,'')||'my');
+ const fn=`${n}-${cv.id==='c2'?'2027-forecast':'2026-wrapped'}.png`;
+ cv.toBlob(async b=>{
+  const file=new File([b],fn,{type:'image/png'});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){
+   try{await navigator.share({files:[file],text:((card&&card.caption)||'AI just roasted my 2026')+' '+location.origin});say('Shared.');return}catch(e){if(e.name==='AbortError')return}
+  }
+  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=fn;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);say('Saved.');
+ },'image/png');
+});
+$('cp').addEventListener('click',async()=>{
+ const d=card||SAMPLE;
+ const t=`${d.caption||'AI just roasted my entire 2026.'}\n\n"${d.title}"\n${d.prophecy}\n\nMake yours: ${location.origin}`;
+ try{await navigator.clipboard.writeText(t);say('Caption copied.')}catch(e){say('Copy blocked by your browser.')}
+});
+}
+</script>
+</body>
+</html>

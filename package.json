@@ -1,0 +1,7 @@
+{
+  "name": "my-2026-wrapped",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "AI year-in-review card maker with a paid Premium tier"
+}
